@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Presupuesto personal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="container">
+      <h1>EcoBudget</h1>
+      <p class="subtitle">Ingresos/Gastos + resumen + export (JSON)</p>
+    </header>
+
+    <main class="container grid">
+      <section class="card">
+        <h2>Nuevo movimiento</h2>
+
+        <form id="txForm" class="form" autocomplete="off">
+          <label>
+            Tipo
+            <select id="type" required>
+              <option value="income">Ingreso</option>
+              <option value="expense" selected>Gasto</option>
+            </select>
+          </label>
+
+          <label>
+            Categoría
+            <select id="category" required>
+              <option value="food" selected>Alimentación</option>
+              <option value="transport">Transporte</option>
+              <option value="home">Hogar</option>
+              <option value="health">Salud</option>
+              <option value="education">Educación</option>
+              <option value="other">Otros</option>
+            </select>
+          </label>
+
+          <label>
+            Descripción
+            <input
+              id="description"
+              type="text"
+              maxlength="60"
+              placeholder="Ej: supermercado"
+              required
+            />
+          </label>
+
+          <label>
+            Monto
+            <input
+              id="amount"
+              type="number"
+              step="0.01"
+              min="0.01"
+              placeholder="Ej: 12.50"
+              required
+            />
+          </label>
+
+          <label>
+            Fecha
+            <input id="date" type="date" required />
+          </label>
+
+          <button type="submit">Guardar</button>
+        </form>
+
+        <div class="actions">
+          <button id="exportBtn" type="button">Exportar JSON</button>
+          <button id="clearBtn" type="button" class="danger">
+            Borrar todo
+          </button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Resumen</h2>
+        <div class="stats">
+          <div class="stat">
+            <span class="label">Ingresos</span>
+            <strong id="incomeTotal">$0.00</strong>
+          </div>
+          <div class="stat">
+            <span class="label">Gastos</span>
+            <strong id="expenseTotal">$0.00</strong>
+          </div>
+          <div class="stat">
+            <span class="label">Balance</span>
+            <strong id="balance">$0.00</strong>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input id="q" type="search" placeholder="Buscar por descripción..." />
+          <select id="monthFilter" aria-label="Filtrar por mes">
+            <option value="all" selected>Todos los meses</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" aria-label="Movimientos">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Tipo</th>
+                <th>Categoría</th>
+                <th>Descripción</th>
+                <th class="right">Monto</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <small>Vanilla JS + LocalStorage</small>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
